@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Email Assistant - Modern UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: backgroundShift 15s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes backgroundShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease;
+            animation-fill-mode: both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease 0.3s;
+            animation-fill-mode: both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #b8c0cc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            border-left: 5px solid transparent;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            z-index: -1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .result p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .result strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .error {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+            border-left-color: #dc3545;
+        }
+
+        .error h3 {
+            color: #dc3545;
+        }
+
+        .urgency {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .urgency.high { 
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            box-shadow: 0 2px 10px rgba(220, 53, 69, 0.3);
+        }
+        .urgency.medium { 
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #333;
+            box-shadow: 0 2px 10px rgba(255, 193, 7, 0.3);
+        }
+        .urgency.low { 
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            box-shadow: 0 2px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-left: 10px;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            button {
+                padding: 14px 30px;
+            }
+        }
+
+        /* Add floating particles effect */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.1;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-100px) translateX(100px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(-50px) translateX(-100px) rotate(240deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particle" style="top: 10%; left: 10%; width: 50px; height: 50px; background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);"></div>
+    <div class="particle" style="top: 60%; left: 80%; width: 30px; height: 30px; background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, transparent 70%); animation-delay: -5s;"></div>
+    <div class="particle" style="top: 80%; left: 20%; width: 40px; height: 40px; background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, transparent 70%); animation-delay: -10s;"></div>
+
+    <div class="container">
+        <h1>✨ Smart Email Assistant</h1>
+        
+        <form id="emailForm">
+            <div class="form-group">
+                <label for="subject">Email Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What's your email about?">
+            </div>
+            
+            <div class="form-group">
+                <label for="body">Email Content</label>
+                <textarea id="body" name="body" placeholder="Paste your email content here..."></textarea>
+            </div>
+            
+            <button type="submit" id="analyzeBtn">
+                <span>Analyze Email</span>
+            </button>
+        </form>
+        
+        <div id="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        // Add smooth transitions
+        document.getElementById('emailForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const subject = document.getElementById('subject').value;
+            const body = document.getElementById('body').value;
+            const resultDiv = document.getElementById('result');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            
+            // Validate inputs
+            if (!subject.trim() || !body.trim()) {
+                resultDiv.innerHTML = `
+                    <div class="error result">
+                        <h3>⚠️ Missing Information</h3>
+                        <p>Please fill in both the subject and body fields.</p>
+                    </div>
+                `;
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            // Show loading state
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = 'Analyzing...';
+            resultDiv.innerHTML = '<div class="loading">Analyzing your email</div>';
+            resultDiv.style.display = 'block';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:5000/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        subject: subject,
+                        body: body
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Success - display results with animation
+                    resultDiv.innerHTML = `
+                        <div class="result">
+                            <h3>📊 Analysis Complete</h3>
+                            <p><strong>Priority Level:</strong> <span class="urgency ${data.urgency.toLowerCase()}">${data.urgency}</span></p>
+                            <p><strong>Summary:</strong> ${data.summary}</p>
+                            <p><strong>Recommended Action:</strong> ${data.action}</p>
+                        </div>
+                    `;
+                } else {
+                    // Error from server
+                    resultDiv.innerHTML = `
+                        <div class="error result">
+                            <h3>❌ Analysis Failed</h3>
+                            <p>${data.error || 'Something went wrong during analysis'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                // Network or other error
+                resultDiv.innerHTML = `
+                    <div class="error result">
+                        <h3>🔌 Connection Error</h3>
+                        <p>Unable to connect to the analysis service. Please ensure your Flask server is running at http://127.0.0.1:5000</p>
+                        <p style="font-size: 0.9em; opacity: 0.8;">Details: ${error.message}</p>
+                    </div>
+                `;
+            }
+            
+            // Reset button state
+            analyzeBtn.disabled = false;
+            analyzeBtn.textContent = 'Analyze Email';
+        });
+        
+        // Add sample data with smooth animation
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('subject').value = 'Urgent: Project Deadline Tomorrow';
+                document.getElementById('body').value = 'Hi team,\n\nWe need to finalize the project report by tomorrow. Please send me your sections ASAP so I can compile everything.\n\nThanks!';
+            }, 800);
+        });
+
+        // Add input animations
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
